@@ -10,7 +10,8 @@
     "package": "electron-forge package",
     "make": "electron-forge make",
     "publish": "electron-forge publish",
-    "lint": "eslint --ext .ts,.tsx ."
+    "lint": "eslint --ext .ts,.tsx .",
+    "deploy": "electron-forge package && ARCH=$(uname -m | sed s/x86_64/x64/) && rm -rf /Applications/Runner.app && cp -r \"out/Runner-darwin-$ARCH/Runner.app\" /Applications/Runner.app && echo \"Runner installed to /Applications\""
   },
   "keywords": [],
   "author": "mimo-om",
